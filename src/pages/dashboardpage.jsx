@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import "../stylegradepage.css";
-import CursorTrail from "../components/CursorTrail";
 import { AccountPanel, VerifyEmailModal, maskEmail } from "../components/accountsecurity";
-import { LogoFrame, Avatar, ThemeToggle } from "../components/Common";
-import { useAuth } from "./authcontext";
 import { STUDENTS, average, passed, gpaOf } from "../data/students";
+
+import "../style/gradepage.css";
+import CursorTrail from "../components/cursortrail";
+import { LogoFrame, Avatar, ThemeToggle } from "../components/common";
+import { useAuth } from "../authcontext";
 
 /* DASHBOARD PAGE (/dashboard). Only reachable after logging in. */
 const DashboardPage = () => {

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import "../style/gradepage.css";
-import CursorTrail from "./components/cursortrail";
 import { ForgotPassword, PasswordField, VerifyEmailModal, maskEmail } from "../components/accountsecurity";
-import { LogoFrame, ThemeToggle } from "./components/common";
-import { useAuth } from "./authcontext";
 import { STUDENTS, loadAccount, storeAccount } from "../data/students";
+
+import CursorTrail from "../components/cursortrail";
+import { LogoFrame, ThemeToggle } from "../components/common";
+import { useAuth } from "../authcontext";
 
 /* LOG-IN PAGE (/login). After a successful log-in the student goes to /dashboard. */
 const LoginPage = () => {

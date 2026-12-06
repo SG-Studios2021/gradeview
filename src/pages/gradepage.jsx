@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import "../style/gradepage.css";
-import CursorTrail from "../components/cursorTrail";
+import CursorTrail from "../components/cursortrail";
+import { useAuth } from "../authcontext";
 import TeamSection from "../components/teamsection";
 import { LogoFrame, ThemeToggle } from "../components/common";
-import { useAuth } from "./authcontext";
 
 const FEATURES = [
     { n: "01", t: "Secure Log-in", d: "Students sign in with their student ID and password. No valid credentials, no access." },
