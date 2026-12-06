@@ -75,11 +75,11 @@ const GradePage = () => {
                         <LogoFrame size="xl" />
                     </div>
                     <div className="gv-glass gv-card-a">
-                        <span>Sample GPA</span>
+                        <span>GPA</span>
                         <strong>3.50</strong>
                     </div>
                     <div className="gv-glass gv-card-b">
-                        <span>Sample Credits</span>
+                        <span>Credits</span>
                         <strong>24</strong>
                     </div>
                     <div className="gv-glass gv-card-c">
@@ -127,9 +127,9 @@ const GradePage = () => {
                     </Link>
                 </div>
                 <p className="gv-cta-note">
-                    Demo only. The student IDs are on the log-in page.
+                    Get to see your grades.
                     <br />
-                    The password for everyone is 12345678.
+                    Welcome...
                 </p>
             </section>
 

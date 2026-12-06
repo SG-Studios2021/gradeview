@@ -101,7 +101,7 @@ const LoginPage = () => {
                             <form className="gv-login" onSubmit={handleLogin}>
                                 <LogoFrame size="md" />
                                 <h3>Student Log-in</h3>
-                                <p>Demo only. Pick a student ID below or type one. The password for everyone is 12345678.</p>
+                                <p>Type your student ID and password.</p>
 
                                 <label htmlFor="sid">Student ID</label>
                                 <input
