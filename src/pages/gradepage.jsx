@@ -85,7 +85,7 @@ const GradePage = () => {
                         <strong>24</strong>
                     </div>
                     <div className="gv-glass gv-card-c">
-                        <span>IT105 · Web Systems</span>
+                        <span>IT105 · Integrative Programming</span>
                         <div className="gv-bar"><i style={{ width: "96%" }} /></div>
                         <strong>96.2</strong>
                     </div>

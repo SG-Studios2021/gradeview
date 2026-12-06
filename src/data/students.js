@@ -11,7 +11,7 @@ export const SUBJECTS = {
     "2nd Semester": [
         ["CC103", "Computer Programming 2", 3],
         ["CC104", "Data Structures and Algorithms", 3],
-        ["IT105", "Web Systems and Technologies", 3],
+        ["IT105", "Integrative Programming", 3],
         ["PE102", "Physical Education 2", 2],
         ["GE104", "Understanding the Self", 3],
     ],
