@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /* Wavy ribbon + glowing sparks + ripples that follow the cursor.
-   The color is blue. It reads --accent-rgb from Gradepage.css, so it also
+   The color is set in gvtheme.css (gold on dark, blue on light). It reads --accent-rgb from Gradepage.css, so it also
    switches shade in light mode. If that variable is missing, it uses blue anyway. */
 const FALLBACK_BLUE = [76, 141, 255];
 
@@ -53,8 +53,22 @@ function startCursorTrail(cvs) {
     window.addEventListener("pointermove", onMove);
 
     const trail = [], sparks = [], ripples = [];
-    const MAX_TRAIL = 40, MAX_SPARKS = 100;
+    const MAX_TRAIL = 40, MAX_SPARKS = 160;
     let t = 0, lastSpawn = 0, lastRipple = 0;
+
+    /* click or tap: a ring of sparks bursts out */
+    const onDown = (e) => {
+        for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * 6.283 + Math.random() * 0.4, sp = 1.5 + Math.random() * 2.5;
+            sparks.push({
+                x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                life: 1, decay: 0.02 + Math.random() * 0.015, size: 1.5 + Math.random() * 2.5, phase: Math.random() * 6.283,
+            });
+        }
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 70, life: 1 });
+        if (ripples.length > 5) ripples.shift();
+    };
+    window.addEventListener("pointerdown", onDown);
 
     function draw() {
         if (!running) return;
@@ -201,6 +215,7 @@ function startCursorTrail(cvs) {
         cancelAnimationFrame(raf);
         window.removeEventListener("resize", resize);
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerdown", onDown);
         document.removeEventListener("visibilitychange", onVis);
         ctx.clearRect(0, 0, W, H);
     };

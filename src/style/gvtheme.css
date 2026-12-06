@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 /* Import AFTER gradepage.css:  import "../style/gvtheme.css";  */
 :root{
   --gv-navy:#0a0d3f; --gv-blue:#1d1f93; --gv-gold:#f5e400; --gv-teal:#27b5c9; --gv-mint:#6cc7a5;
@@ -114,3 +115,39 @@
 [data-theme="light"] .gv table{color:#0a0d3f}
 [data-theme="light"] .gv .gv-feature>span,[data-theme="light"] .gv .gv-num{color:var(--gv-blue)}
 [data-theme="light"] .gv-brand-text small{color:var(--gv-blue)}
+
+/* ---------- cursor trail colors (read by cursortrail.jsx) ---------- */
+html[data-theme="dark"]{--accent-rgb:245,228,0}
+html[data-theme="light"]{--accent-rgb:29,31,147}
+
+/* ---------- team cards ---------- */
+.gv .gv-member{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;overflow:hidden;position:relative;
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,border-color .2s,box-shadow .2s}
+.gv .gv-member::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle 160px at var(--mx,50%) var(--my,50%),rgba(245,228,0,.22),transparent 70%)}
+.gv .gv-member:hover{border-color:var(--gv-gold);box-shadow:0 18px 44px rgba(0,0,20,.5)}
+.gv .gv-member:hover::before{opacity:1}
+.gv .gv-member-photo img{transition:transform .5s ease,filter .4s;filter:saturate(.85)}
+.gv .gv-member:hover .gv-member-photo img{transform:scale(1.06);filter:saturate(1.1)}
+.gv .gv-member-id span{color:var(--gv-teal)}
+.gv .gv-member-no{color:var(--gv-gold)}
+.gv .gv-avatar{box-shadow:0 0 0 2px var(--gv-gold),0 0 0 5px rgba(39,181,201,.35)}
+[data-theme="light"] .gv .gv-member{background:rgba(255,255,255,.75);color:#0a0d3f;border-color:rgba(10,13,63,.18)}
+[data-theme="light"] .gv .gv-member-no{color:var(--gv-blue)}
+
+/* ---------- typography ---------- */
+.gv,.gv input,.gv select,.gv button,.gv table{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;font-size-adjust:.5}
+.gv{line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.gv h1,.gv h2,.gv h3,.gv h4,.gv .gv-brand-text b,.gv .gv-glass strong,.gv .gv-summary strong{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:-.01em}
+.gv h1{line-height:1.05;letter-spacing:-.025em}
+.gv h2{line-height:1.12;letter-spacing:-.02em}
+.gv h3{font-weight:600}
+.gv p{max-width:62ch}
+.gv .gv-center p,.gv .gv-footer p{margin-inline:auto}
+.gv th{font-weight:700;letter-spacing:.02em}
+.gv td,.gv th{font-variant-numeric:tabular-nums}
+.gv .gv-primary,.gv .gv-secondary{font-weight:700;letter-spacing:.01em}
+[data-theme="light"] .gv .gv-secondary{color:var(--gv-blue);border-color:var(--gv-blue)}
+[data-theme="light"] .gv .gv-secondary:hover{background:rgba(29,31,147,.08)}
+[data-theme="light"] .gv .gv-member-id span{color:var(--gv-blue)}

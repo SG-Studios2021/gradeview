@@ -89,11 +89,11 @@ const TeamSection = () => {
                 <h2>
                     The people
                     <br />
-                    behind GradeView.
+                    behind Saint John Paul II Grade View.
                 </h2>
             </div>
             <p className="gv-team-sub">
-                Built by four students of St. John Paul II College of Davao.
+                Built by four students of St. John Paul II College of Davao. Move over a card to light it up.
             </p>
             <div className="gv-team-grid">
                 {TEAM.map((m, i) => (

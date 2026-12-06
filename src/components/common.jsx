@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { SealLogo } from "./brand";
 
-/* Theme (dark / light). Saved in this browser and applied as <html data-theme="...">.
+/* Theme (dark / light). Saved in this browser (light by default) and applied as <html data-theme="...">.
    This runs as soon as any page loads, so the right colors show from the start. */
 const THEME_KEY = "gv-theme";
 const savedTheme = () => {
@@ -8,16 +9,12 @@ const savedTheme = () => {
         const t = localStorage.getItem(THEME_KEY);
         if (t === "light" || t === "dark") return t;
     } catch { /* storage unavailable */ }
-    return "dark";
+    return "light";
 };
 document.documentElement.dataset.theme = savedTheme();
 
 /* Logo shown inside a fixed-size frame so it never grows past the frame */
-export const LogoFrame = ({ size = "sm" }) => (
-    <span className={`gv-logo-frame ${size}`}>
-        <img src="/images/logo.png" alt="St. John Paul II College of Davao seal" />
-    </span>
-);
+export const LogoFrame = ({ size = "sm" }) => <SealLogo size={size} />;
 
 /* Round photo of the signed-in student; shows initials if the image is missing */
 export const Avatar = ({ name, src }) => {
@@ -36,7 +33,7 @@ export const Avatar = ({ name, src }) => {
 
 /* Sun / moon button that switches between light and dark mode */
 export const ThemeToggle = () => {
-    const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
+    const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
     const isDark = theme === "dark";
     const toggle = () => {
         const next = isDark ? "light" : "dark";
