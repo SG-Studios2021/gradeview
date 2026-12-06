@@ -11,19 +11,16 @@ const TEAM = [
 const initials = (name) =>
     name.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("");
 
-const MemberCard = ({ m, i, shown }) => {
+const MemberCard = ({ m, i }) => {
     const [broken, setBroken] = useState(false);
     const [open, setOpen] = useState(false); // false = hidden identity, true = unlocked
-
-    /* once the section is on screen the cards unlock one by one;
-       hovering, focusing or tapping a card unlocks it early */
-    useEffect(() => {
-        if (!shown) return undefined;
-        const t = setTimeout(() => setOpen(true), 1100 + i * 750);
-        return () => clearTimeout(t);
-    }, [shown, i]);
-    const reveal = () => setOpen(true);
     const ref = useRef(null);
+
+    /* a card unlocks ONLY when it is clicked (or Enter / Space on the keyboard) */
+    const reveal = () => setOpen(true);
+    const onKey = (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); }
+    };
 
     /* spotlight follows the cursor and the card tilts slightly toward it */
     const onMove = (e) => {
@@ -47,10 +44,12 @@ const MemberCard = ({ m, i, shown }) => {
     return (
         <article
             className={`gv-member${open ? " open" : ""}`}
+            role="button"
             tabIndex={0}
-            onMouseEnter={reveal}
-            onFocus={reveal}
+            aria-pressed={open}
+            aria-label={open ? m.name : "Hidden team member. Click to reveal."}
             onClick={reveal}
+            onKeyDown={onKey}
             ref={ref}
             style={{ "--d": `${i * 110}ms` }}
             onMouseMove={onMove}
@@ -58,11 +57,11 @@ const MemberCard = ({ m, i, shown }) => {
         >
             <div className="gv-member-photo">
                 {broken ? (
-                    <div className="gv-member-fallback" aria-hidden="true">{initials(m.name)}</div>
+                    <div className="gv-member-fallback" aria-hidden="true">{open ? initials(m.name) : "?"}</div>
                 ) : (
                     <img
                         src={m.img}
-                        alt={`Photo of ${m.name}`}
+                        alt={open ? `Photo of ${m.name}` : "Hidden team member"}
                         loading="lazy"
                         onError={() => setBroken(true)}
                     />
@@ -71,7 +70,7 @@ const MemberCard = ({ m, i, shown }) => {
                 <div className="gv-member-veil" aria-hidden="true">
                     <span className="gv-member-q">?</span>
                     <i className="gv-member-scan" />
-                    <span className="gv-member-cap">Identity hidden</span>
+                    <span className="gv-member-cap">Click to reveal</span>
                 </div>
                 <span className="gv-member-corners" aria-hidden="true" />
                 <span className="gv-member-flash" aria-hidden="true" />
@@ -114,11 +113,11 @@ const TeamSection = () => {
                 </h2>
             </div>
             <p className="gv-team-sub">
-                Built by four students of St. John Paul II College of Davao. Each card unlocks on its own. Hover or tap one to unlock it early.
+                Built by four students of St. John Paul II College of Davao. Click a card to reveal who is behind it.
             </p>
             <div className="gv-team-grid">
                 {TEAM.map((m, i) => (
-                    <MemberCard m={m} i={i} shown={shown} key={m.id} />
+                    <MemberCard m={m} i={i} key={m.id} />
                 ))}
             </div>
         </section>

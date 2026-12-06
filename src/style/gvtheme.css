@@ -125,7 +125,6 @@
 .gv .gv-member:hover{border-color:var(--gv-gold);box-shadow:0 18px 44px rgba(0,0,20,.5)}
 .gv .gv-member:hover::before{opacity:1}
 .gv .gv-member-photo img{transition:transform .5s ease,filter .4s;filter:saturate(.85)}
-.gv .gv-member:hover .gv-member-photo img{transform:scale(1.06);filter:saturate(1.1)}
 .gv .gv-member-id span{color:var(--gv-teal)}
 .gv .gv-member-no{color:var(--gv-gold)}
 .gv .gv-avatar{box-shadow:0 0 0 2px var(--gv-gold),0 0 0 5px rgba(39,181,201,.35)}
@@ -330,3 +329,9 @@
 .gv .gv-member.open{box-shadow:0 18px 50px rgba(0,0,20,.45)}
 [data-theme="light"] .gv .gv-member-photo{background:radial-gradient(circle at 50% 35%,rgba(39,181,201,.3),#101552 75%)}
 [data-theme="light"] .gv .gv-member-q{-webkit-text-stroke-color:var(--gv-gold)}
+
+/* click-only reveal: hidden cards invite a click, hover never unlocks them */
+.gv .gv-member:not(.open){cursor:pointer}
+.gv .gv-member.open{cursor:default}
+.gv .gv-member:not(.open) .gv-member-cap{animation:gv-hint 1.8s ease-in-out infinite}
+@keyframes gv-hint{0%,100%{opacity:.5}50%{opacity:1}}

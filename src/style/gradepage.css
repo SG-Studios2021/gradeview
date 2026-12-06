@@ -368,7 +368,7 @@ em.bad { background: var(--bad-bg); color: var(--bad); }
     filter: grayscale(.9) contrast(1.05) brightness(.9);
     transition: filter .6s ease, transform .8s cubic-bezier(.22, 1, .36, 1);
 }
-.gv-member:hover .gv-member-photo img { filter: none; transform: scale(1.07); }
+.gv-member.open:hover .gv-member-photo img { filter: none; transform: scale(1.07); }
 .gv-member-photo::after {            /* fade into the info area */
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(to top, var(--surface) 2%, transparent 45%);
@@ -396,16 +396,16 @@ em.bad { background: var(--bad-bg); color: var(--bad); }
     content: ""; display: block; width: 28px; height: 2px; margin-top: 14px;
     background: var(--accent); transition: width .5s cubic-bezier(.22, 1, .36, 1);
 }
-.gv-member:hover .gv-member-info h3::after { width: 100%; }
+.gv-member.open:hover .gv-member-info h3::after { width: 100%; }
 .gv-member-id { margin-top: 14px; color: var(--text); font-family: "Space Grotesk", sans-serif; font-size: 17px; letter-spacing: 1px; }
 .gv-member-id span { display: block; margin-bottom: 4px; color: var(--muted-2); font-family: "DM Sans", sans-serif; font-size: 10px; letter-spacing: 3px; }
 
-@media (hover: none) { .gv-member-photo img { filter: none; } }
+@media (hover: none) { .gv-member.open .gv-member-photo img { filter: none; } }
 @media (max-width: 1000px) { .gv-team-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .gv-team-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
     .gv-member { transform: none !important; }
-    .gv-member:hover .gv-member-photo img { transform: none; }
+    .gv-member.open:hover .gv-member-photo img { transform: none; }
 }
 
 /* ACCOUNT: change password + email */
