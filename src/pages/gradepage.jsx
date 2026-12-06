@@ -21,6 +21,16 @@ const STEPS = [
     { t: "View your grades", d: "See your subject grades, GPA, and credits instantly, anytime and anywhere." },
 ];
 
+
+const ico = (d) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+);
+const ORBS = [
+    { t: "FAST", c: "#f5e400", d: "Your grades show up the moment they are posted. No lines at the registrar.", icon: ico(<path d="M13 2 4 14h7l-1 8 9-12h-7z" />) },
+    { t: "RELIABLE", c: "#27b5c9", d: "Every subject, semester and GPA in one place, ready whenever you need it.", icon: ico(<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>) },
+    { t: "SECURE", c: "#6cc7a5", d: "Log in with your own ID and password. You only ever see your own grades.", icon: ico(<><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>) },
+];
+
 /* HOME PAGE (/). The log-in form now lives on its own page at /login. */
 const GradePage = () => {
     const { user } = useAuth();
@@ -76,18 +86,20 @@ const GradePage = () => {
                     <div className="gv-seal-wrap">
                         <SealLogo size="xl" />
                     </div>
-                    <div className="gv-glass gv-card-a">
-                        <span>GPA</span>
-                        <strong>3.50</strong>
-                    </div>
-                    <div className="gv-glass gv-card-b">
-                        <span>Credits</span>
-                        <strong>24</strong>
-                    </div>
-                    <div className="gv-glass gv-card-c">
-                        <span>IT105 · Integrative Programming</span>
-                        <div className="gv-bar"><i style={{ width: "96%" }} /></div>
-                        <strong>96.2</strong>
+                    <div className="gv-orbit" aria-label="Why use Grade View">
+                        {ORBS.map((o, i) => (
+                            <div className="gv-orb" key={o.t} tabIndex={0} style={{ "--a": `${i * 120 - 90}deg`, "--c": o.c }}>
+                                <div className="gv-orb-up">
+                                    <div className="gv-orb-card">
+                                        <div className="gv-orb-head">
+                                            <span className="gv-orb-ico">{o.icon}</span>
+                                            <b>{o.t}</b>
+                                        </div>
+                                        <div className="gv-orb-more"><p>{o.d}</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

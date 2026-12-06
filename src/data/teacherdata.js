@@ -20,7 +20,7 @@ export const TEACHERS = {
         name: "John Patrick Eleria",
         photo: "/images/sirpat.jpg",
         password: "eleria2026",
-       subjects: [
+        subjects: [
             { key: "DSA-2553C", code: "2553C", title: "Data Structure and Algorithm", section: "2553C",
               match: (s) => /data\s*struct/i.test(s.name) || /2553C/i.test(s.code) },
         ],

@@ -247,3 +247,39 @@
 .gv .gv-fb time{display:block;margin-top:10px;font-size:12px;opacity:.7}
 .gv .gv-fb-empty{display:grid;gap:6px;text-align:center;padding:36px 10px}
 @media (max-width:560px){.gv-tfields{grid-template-columns:1fr}}
+
+/* ---------- hero: three orbiting feature cards ---------- */
+.gv .gv-orbit{--r:clamp(118px,15vw,215px);position:absolute;left:50%;top:50%;width:0;height:0;z-index:6;animation:gv-orbit 60s linear infinite}
+.gv .gv-orbit::before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);
+  border-radius:50%;border:1px dashed rgba(245,228,0,.35);pointer-events:none}
+[data-theme="light"] .gv .gv-orbit::before{border-color:rgba(29,31,147,.35)}
+.gv .gv-orb{position:absolute;left:0;top:0;width:clamp(112px,12vw,150px);height:64px;translate:-50% -50%;outline:0;
+  transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a)*-1))}
+.gv .gv-orb-up{position:absolute;inset:0;animation:gv-orbit 60s linear infinite reverse}
+.gv .gv-orb-card{position:absolute;top:0;left:0;width:100%;padding:12px 14px;border-radius:18px;color:#fff;
+  background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(10,13,63,.72) 70%);
+  border:1px solid color-mix(in srgb,var(--c) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,20,.35);transform-origin:50% 0;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s,border-color .3s,background .3s}
+.gv .gv-orb-head{display:flex;align-items:center;gap:10px}
+.gv .gv-orb-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:var(--c);
+  background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transition:transform .35s,background .3s,color .3s}
+.gv .gv-orb-ico svg{width:18px;height:18px}
+.gv .gv-orb-head b{font-family:"Fraunces",Georgia,serif;font-size:clamp(14px,1.3vw,17px);letter-spacing:.08em;color:#fff}
+.gv .gv-orb-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.gv .gv-orb-more p{overflow:hidden;min-height:0;font-size:12.5px;line-height:1.5;opacity:0;margin:0;transition:opacity .3s,margin .3s}
+.gv .gv-orb:hover,.gv .gv-orb:focus-visible{z-index:10}
+.gv .gv-orb:hover .gv-orb-card,.gv .gv-orb:focus-visible .gv-orb-card{transform:scale(1.14);border-color:var(--c);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 28%,rgba(10,13,63,.9)),rgba(10,13,63,.94) 75%);
+  box-shadow:0 0 0 1px var(--c),0 0 34px color-mix(in srgb,var(--c) 55%,transparent),0 18px 44px rgba(0,0,20,.55)}
+.gv .gv-orb:hover .gv-orb-ico,.gv .gv-orb:focus-visible .gv-orb-ico{background:var(--c);color:#0a0d3f;transform:rotate(-8deg) scale(1.1)}
+.gv .gv-orb:hover .gv-orb-more,.gv .gv-orb:focus-visible .gv-orb-more{grid-template-rows:1fr}
+.gv .gv-orb:hover .gv-orb-more p,.gv .gv-orb:focus-visible .gv-orb-more p{opacity:.95;margin-top:10px}
+/* aiming at any card pauses the whole orbit so it holds still */
+.gv .gv-orbit:hover,.gv .gv-orbit:hover .gv-orb-up,.gv .gv-orbit:focus-within,.gv .gv-orbit:focus-within .gv-orb-up{animation-play-state:paused}
+@keyframes gv-orbit{to{transform:rotate(360deg)}}
+[data-theme="light"] .gv .gv-orb-card{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(235,242,255,.9));color:#0a0d3f;box-shadow:0 10px 30px rgba(10,13,63,.2)}
+[data-theme="light"] .gv .gv-orb-head b{color:#0a0d3f}
+[data-theme="light"] .gv .gv-orb:hover .gv-orb-card,[data-theme="light"] .gv .gv-orb:focus-visible .gv-orb-card{
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,#fff),#fff 80%);color:#0a0d3f}
+@media (prefers-reduced-motion:reduce){.gv .gv-orbit,.gv .gv-orb-up{animation:none!important}}
