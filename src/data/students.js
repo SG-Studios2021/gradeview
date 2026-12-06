@@ -30,22 +30,22 @@ const makeGrades = (scores) =>
     );
 
 export const STUDENTS = {
-    /* 1 failed subject (GE101) */
+    /* 7 failed subjects (IT101, CC102, MATH101, GE101, CC103, CC104, GE104) */
     "20241779": {
         photo: "/images/cris.png",
         name: "Cris Lourence Vale",
         grades: makeGrades({
-            "1st Semester": [[98, 90, 92], [95, 88, 91], [90, 82, 85], [100, 94, 96], [80, 68, 66]],
-            "2nd Semester": [[96, 91, 93], [94, 86, 89], [100, 95, 97], [92, 82, 84], [85, 80, 82]],
+            "1st Semester": [[70, 68, 70], [75, 70, 72], [65, 60, 64], [88, 80, 82], [70, 66, 68]],
+            "2nd Semester": [[72, 68, 71], [68, 62, 65], [78, 74, 76], [85, 78, 80], [70, 65, 67]],
         }),
     },
-    /* 3 failed subjects (IT101, MATH101, CC104) */
+    /* all subjects passed with top marks (every average is 94 or higher) */
     "20241930": {
         photo: "/images/nilrex.png",
         name: "Nilrex Urquiza",
         grades: makeGrades({
-            "1st Semester": [[88, 72, 74], [84, 76, 79], [75, 65, 68], [95, 88, 90], [86, 78, 80]],
-            "2nd Semester": [[82, 74, 77], [78, 66, 69], [90, 82, 85], [88, 80, 82], [84, 77, 79]],
+            "1st Semester": [[97, 95, 96], [96, 94, 95], [95, 93, 94], [100, 96, 98], [96, 94, 95]],
+            "2nd Semester": [[98, 96, 97], [96, 95, 96], [99, 97, 98], [97, 95, 96], [96, 94, 95]],
         }),
     },
     /* 2 failed subjects (CC102, GE104) */
@@ -57,13 +57,13 @@ export const STUDENTS = {
             "2nd Semester": [[90, 83, 85], [80, 76, 78], [93, 86, 88], [85, 78, 80], [78, 68, 70]],
         }),
     },
-    /* 1 failed subject (CC104) */
+    /* all subjects passed with the highest marks (every average is 96 or higher) */
     "20230525": {
         photo: "/images/neil.png",
         name: "Niel Bryan Nana",
         grades: makeGrades({
-            "1st Semester": [[90, 82, 85], [88, 80, 83], [85, 78, 80], [96, 88, 90], [92, 84, 86]],
-            "2nd Semester": [[86, 79, 81], [82, 72, 74], [95, 88, 90], [90, 80, 83], [88, 81, 84]],
+            "1st Semester": [[99, 97, 98], [98, 96, 97], [97, 95, 96], [100, 98, 99], [98, 96, 97]],
+            "2nd Semester": [[99, 98, 99], [98, 97, 98], [100, 99, 99], [99, 97, 98], [98, 96, 97]],
         }),
     },
 };
