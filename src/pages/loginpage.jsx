@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import "../style/gradepage.css";
+import "../style/gvtheme.css";
+import { Backdrop, Brand, SealLogo } from "../components/brand";
 import { ForgotPassword, PasswordField, VerifyEmailModal, maskEmail } from "../components/accountsecurity";
 import { STUDENTS, loadAccount, storeAccount } from "../data/students";
 
 import CursorTrail from "../components/cursortrail";
-import { LogoFrame, ThemeToggle } from "../components/common";
+import { ThemeToggle } from "../components/common";
 import { useAuth } from "../authcontext";
 
 /* LOG-IN PAGE (/login). After a successful log-in the student goes to /dashboard. */
@@ -70,15 +72,13 @@ const LoginPage = () => {
 
     return (
         <div className="gv">
+            <Backdrop />
             <CursorTrail />
 
             {/* NAVBAR */}
             <nav className="gv-nav">
                 <Link to="/" className="gv-logo">
-                    <LogoFrame size="sm" />
-                    <span>
-                        GRADE<em className="gv-logo-accent">VIEW.</em>
-                    </span>
+                    <Brand />
                 </Link>
                 <div className="gv-links">
                     <Link to="/">← Back to home</Link>
@@ -99,7 +99,7 @@ const LoginPage = () => {
                     ) : (
                         <>
                             <form className="gv-login" onSubmit={handleLogin}>
-                                <LogoFrame size="md" />
+                                <SealLogo size="md" />
                                 <h3>Student Log-in</h3>
                                 <p>Type your student ID and password.</p>
 

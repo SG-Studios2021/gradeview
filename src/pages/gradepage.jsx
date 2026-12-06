@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import "../style/gradepage.css";
+import "../style/gvtheme.css";
+import { Backdrop, Brand, SealLogo } from "../components/brand";
 import CursorTrail from "../components/cursortrail";
 import { useAuth } from "../authcontext";
 import TeamSection from "../components/teamsection";
-import { LogoFrame, ThemeToggle } from "../components/common";
+import { ThemeToggle } from "../components/common";
 
 const FEATURES = [
     { n: "01", t: "Secure Log-in", d: "Students sign in with their student ID and password. No valid credentials, no access." },
@@ -25,15 +27,13 @@ const GradePage = () => {
 
     return (
         <div className="gv">
+            <Backdrop />
             <CursorTrail />
 
             {/* NAVBAR */}
             <nav className="gv-nav">
                 <Link to="/" className="gv-logo">
-                    <LogoFrame size="sm" />
-                    <span>
-                        GRADE<em className="gv-logo-accent">VIEW.</em>
-                    </span>
+                    <Brand />
                 </Link>
                 <div className="gv-links">
                     <a href="#home">Home</a>
@@ -72,7 +72,7 @@ const GradePage = () => {
                 <div className="gv-hero-visual">
                     <div className="gv-circle" />
                     <div className="gv-seal-wrap">
-                        <LogoFrame size="xl" />
+                        <SealLogo size="xl" />
                     </div>
                     <div className="gv-glass gv-card-a">
                         <span>GPA</span>
@@ -167,7 +167,7 @@ const GradePage = () => {
                     <span> Clearer.</span>
                 </h2>
                 <div className="gv-bottom">
-                    <span>© 2026 Vale, Caburnay, Nana & Urquiza</span>
+                    <span>© 2026 Saint John Paul II Grade View · Vale, Caburnay, Nana & Urquiza</span>
                     <span>St. John Paul II College of Davao</span>
                 </div>
             </footer>

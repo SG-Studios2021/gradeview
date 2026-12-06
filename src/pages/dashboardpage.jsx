@@ -4,8 +4,10 @@ import { AccountPanel, VerifyEmailModal, maskEmail } from "../components/account
 import { STUDENTS, average, passed, gpaOf } from "../data/students";
 
 import "../style/gradepage.css";
+import "../style/gvtheme.css";
+import { Backdrop, Brand, SealLogo } from "../components/brand";
 import CursorTrail from "../components/cursortrail";
-import { LogoFrame, Avatar, ThemeToggle } from "../components/common";
+import { Avatar, ThemeToggle } from "../components/common";
 import { useAuth } from "../authcontext";
 
 /* DASHBOARD PAGE (/dashboard). Only reachable after logging in. */
@@ -65,22 +67,20 @@ const DashboardPage = () => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `GradeView-${user}-${semester.replaceAll(" ", "-")}.csv`;
+        a.download = `SaintJohnPaulII-GradeView-${user}-${semester.replaceAll(" ", "-")}.csv`;
         a.click();
         URL.revokeObjectURL(url);
     };
 
     return (
         <div className="gv">
+            <Backdrop />
             <CursorTrail />
 
             {/* NAVBAR */}
             <nav className="gv-nav">
                 <div className="gv-logo">
-                    <LogoFrame size="sm" />
-                    <span>
-                        GRADE<em className="gv-logo-accent">VIEW.</em>
-                    </span>
+                    <Brand />
                 </div>
                 <div className="gv-links">
                     <a href="#top" onClick={(e) => { e.preventDefault(); setView("grades"); }}>Grades</a>
@@ -98,7 +98,7 @@ const DashboardPage = () => {
                     <div className="gv-dash">
                         <div className="gv-dash-top">
                             <div className="gv-dash-id">
-                                <LogoFrame size="md" />
+                                <SealLogo size="md" />
                                 <Avatar name={student.name} src={student.photo} />
                                 <div className="gv-profile">
                                     <h4>{student.name}</h4>
