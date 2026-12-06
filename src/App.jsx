@@ -1,0 +1,33 @@
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { AuthProvider } from "./authcontext";
+import GradePage from "./pages/Gradepage";
+import LoginPage from "./pages/Loginpage";
+import DashboardPage from "./pages/Dashboardpage";
+
+/* scroll to the top whenever the page changes */
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+const App = () => {
+  return (
+    <BrowserRouter>
+        <AuthProvider>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<GradePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
+    </BrowserRouter>
+  );
+};
+
+export default App;
