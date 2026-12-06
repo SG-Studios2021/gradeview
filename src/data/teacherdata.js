@@ -14,15 +14,16 @@ export const TEACHERS = {
         subjects: [
             { key: "IT105-2543C", code: "IT105", title: "Integrative Programming", section: "2543C",
               match: (s) => /IT\s*105/i.test(s.code) || /integrative/i.test(s.name) },
-            { key: "DSA-2553C", code: "2553C", title: "Data Structure and Algorithm", section: "2553C",
-              match: (s) => /data\s*struct/i.test(s.name) || /2553C/i.test(s.code) },
         ],
     },
     T0002: {
         name: "John Patrick Eleria",
         photo: "/images/sirpat.jpg",
         password: "eleria2026",
-        subjects: [], // add his subjects here the same way as above
+       subjects: [
+            { key: "DSA-2553C", code: "2553C", title: "Data Structure and Algorithm", section: "2553C",
+              match: (s) => /data\s*struct/i.test(s.name) || /2553C/i.test(s.code) },
+        ],
     },
 };
 
