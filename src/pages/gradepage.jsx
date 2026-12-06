@@ -5,6 +5,7 @@ import { Backdrop, Brand, SealLogo } from "../components/brand";
 import CursorTrail from "../components/cursortrail";
 import { useAuth } from "../authcontext";
 import TeamSection from "../components/teamsection";
+import ContactSection from "../components/contactsection";
 import { ThemeToggle } from "../components/common";
 
 const FEATURES = [
@@ -41,6 +42,7 @@ const GradePage = () => {
                     <a href="#portal">Portal</a>
                     <a href="#how">How It Works</a>
                     <a href="#team">Team</a>
+                    <a href="#contact">Contact</a>
                 </div>
                 <div className="gv-nav-actions">
                     <ThemeToggle />
@@ -158,6 +160,9 @@ const GradePage = () => {
 
             {/* TEAM */}
             <TeamSection />
+
+            {/* CONTACT */}
+            <ContactSection />
 
             {/* FOOTER */}
             <footer className="gv-footer">

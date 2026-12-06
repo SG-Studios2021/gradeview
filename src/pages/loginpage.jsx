@@ -135,23 +135,6 @@ const LoginPage = () => {
                                 </button>
                             </form>
 
-                            <div className="gv-demo">
-                                <p>DEMO ACCOUNTS · TAP TO FILL THE ID</p>
-                                <div className="gv-demo-list">
-                                    {Object.entries(STUDENTS).map(([id, s]) => (
-                                        <button
-                                            type="button"
-                                            className="gv-demo-chip"
-                                            key={id}
-                                            onClick={() => { setStudentId(id); setError(""); }}
-                                        >
-                                            <b>{id}</b>
-                                            <span>{s.name}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
                             {pendingLogin && (
                                 <VerifyEmailModal
                                     target={maskEmail(pendingLogin.acc.email)}

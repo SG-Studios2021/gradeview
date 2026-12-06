@@ -178,3 +178,35 @@
 [data-theme="light"] .gv .gv-primary:hover{background:#ffee33}
 .gv .gv-full{display:flex;width:100%}
 .gv .gv-nav-btn{padding:10px 20px;font-size:13px}
+
+/* ---------- scroll progress (thin bar at the very top) ---------- */
+.gv-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(var(--sp,0));transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--gv-teal),var(--gv-gold));z-index:200}
+.gv-backdrop{pointer-events:none}
+.gv-backdrop .gv-progress{position:fixed}
+
+/* ---------- contact section ---------- */
+.gv-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
+.gv .gv-contact-card{padding:26px;border-radius:20px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.gv .gv-contact-card h3{font-size:22px}
+.gv .gv-contact-card a{color:inherit}
+.gv .gv-contact-card small{display:block;opacity:.75;font-size:12.5px;line-height:1.5}
+.gv .gv-contact-card p a{font-weight:700;text-decoration:underline;text-decoration-color:var(--gv-gold);text-underline-offset:4px}
+.gv .gv-contact-link{margin-top:auto;font-weight:700;color:var(--gv-gold)!important}
+[data-theme="light"] .gv .gv-contact-link{color:var(--gv-blue)!important}
+.gv .gv-lines{list-style:none;display:grid;gap:8px}
+.gv .gv-lines li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}
+[data-theme="light"] .gv .gv-lines li{border-color:rgba(10,13,63,.14)}
+.gv .gv-lines li span{opacity:.8}
+.gv .gv-hours li.today{border-bottom-color:var(--gv-gold);font-weight:700}
+.gv .gv-hours li.today span::before{content:"Today · ";color:var(--gv-gold)}
+[data-theme="light"] .gv .gv-hours li.today span::before{color:var(--gv-blue)}
+.gv .gv-mail{display:flex;align-items:center;justify-content:space-between;gap:10px;word-break:break-all}
+.gv .gv-copy{flex:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--gv-teal);background:transparent;color:inherit;transition:background .2s}
+.gv .gv-copy:hover{background:rgba(39,181,201,.3)}
+.gv-open-badge{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  background:rgba(10,13,63,.6);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}
+[data-theme="light"] .gv-open-badge{background:rgba(255,255,255,.85);color:var(--gv-navy);border-color:rgba(10,13,63,.2)}
+.gv-open-badge i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}
+.gv-open-badge.on i{background:#3ddc84;animation:gv-pulse 1.8s ease-out infinite}
+@keyframes gv-pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.7)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}

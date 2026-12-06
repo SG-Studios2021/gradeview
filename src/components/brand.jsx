@@ -13,6 +13,12 @@ export const Backdrop = () => {
         if (reduce) return;
 
         let raf = 0;
+        const onScroll = () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            root.style.setProperty("--sp", max > 0 ? (scrollY / max).toFixed(4) : "0");
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
         const move = (e) => {
             const p = e.touches ? e.touches[0] : e;
             cancelAnimationFrame(raf);
@@ -40,6 +46,7 @@ export const Backdrop = () => {
         document.addEventListener("pointerout", leave);
         return () => {
             window.removeEventListener("pointermove", move);
+            window.removeEventListener("scroll", onScroll);
             window.removeEventListener("touchmove", move);
             document.removeEventListener("pointerout", leave);
             cancelAnimationFrame(raf);
@@ -51,6 +58,7 @@ export const Backdrop = () => {
             <div className="gv-backdrop-photo" />
             <div className="gv-backdrop-lit" />
             <div className="gv-backdrop-scrim" />
+            <div className="gv-progress" />
         </div>
     );
 };
