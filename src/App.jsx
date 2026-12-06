@@ -4,6 +4,7 @@ import { AuthProvider } from "./authcontext.jsx";
 import GradePage from "./pages/gradepage";
 import LoginPage from "./pages/loginpage";
 import DashboardPage from "./pages/dashboardpage";
+import TeacherPage from "./pages/teacherpage";
 
 /* scroll to the top whenever the page changes */
 const ScrollToTop = () => {
@@ -23,6 +24,7 @@ const App = () => {
             <Route path="/" element={<GradePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/teacher" element={<TeacherPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>

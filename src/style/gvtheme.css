@@ -210,3 +210,40 @@
 .gv-open-badge i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}
 .gv-open-badge.on i{background:#3ddc84;animation:gv-pulse 1.8s ease-out infinite}
 @keyframes gv-pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.7)}100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
+
+/* ---------- teacher portal, role tabs, feedback ---------- */
+.gv .gv-role{justify-content:center;margin:6px 0 4px}
+.gv-role-tag{font-size:13px;font-weight:700;color:var(--gv-gold);padding:6px 14px;border:1px solid currentColor;border-radius:999px}
+[data-theme="light"] .gv-role-tag{color:var(--gv-blue)}
+.gv .gv-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gv .gv-row-actions button{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--gv-teal);background:transparent;color:inherit;transition:background .2s}
+.gv .gv-row-actions button:hover{background:rgba(39,181,201,.3)}
+.gv .gv-row-actions button.has{border-color:var(--gv-gold);box-shadow:inset 0 0 0 1px var(--gv-gold)}
+.gv .gv-edited{font-style:normal;font-size:11px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(245,228,0,.2);color:var(--gv-gold)}
+[data-theme="light"] .gv .gv-edited{background:rgba(29,31,147,.12);color:var(--gv-blue)}
+
+.gv-tmodal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(5,8,40,.7);backdrop-filter:blur(6px)}
+.gv-tmodal-card{width:min(520px,100%);max-height:90vh;overflow:auto;padding:28px;border-radius:22px;background:#10145c;color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 80px rgba(0,0,20,.6)}
+[data-theme="light"] .gv-tmodal-card{background:#fff;color:#0a0d3f}
+.gv-tmodal-card h3{font-family:"Fraunces",Georgia,serif;font-size:26px;margin-bottom:8px}
+.gv-tsub{font-size:14px;opacity:.85;margin-bottom:16px;line-height:1.5}
+.gv-tfields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gv-tfield{display:grid;gap:6px;font-size:13px;font-weight:600}
+.gv-tfield input,.gv-tfield textarea{width:100%;padding:11px 12px;border-radius:12px;font:inherit;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:inherit;resize:vertical}
+[data-theme="light"] .gv-tfield input,[data-theme="light"] .gv-tfield textarea{border-color:rgba(10,13,63,.3);background:#f3f7ff}
+.gv-tcount{display:block;text-align:right;opacity:.7;margin-top:4px}
+.gv-tactions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.gv-tmodal .gv-secondary{background:transparent;color:inherit;border:1.5px solid var(--gv-teal);padding:11px 20px;border-radius:999px;font-weight:700}
+.gv-tmodal .gv-primary{padding:11px 22px;border-radius:999px;border:0;font-weight:800;background:var(--gv-gold);color:var(--gv-navy)}
+.gv-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:400;padding:12px 22px;border-radius:999px;font-weight:700;background:var(--gv-gold);color:var(--gv-navy);box-shadow:0 10px 30px rgba(0,0,20,.4)}
+
+.gv .gv-fb-list{display:grid;gap:16px;margin-top:10px}
+.gv .gv-fb{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+[data-theme="light"] .gv .gv-fb{border-color:rgba(10,13,63,.16);background:rgba(255,255,255,.7)}
+.gv .gv-fb header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.gv .gv-fb header span{font-size:13px;color:var(--gv-teal);font-weight:600}
+[data-theme="light"] .gv .gv-fb header span{color:var(--gv-blue)}
+.gv .gv-fb p{line-height:1.65;white-space:pre-wrap;max-width:68ch}
+.gv .gv-fb time{display:block;margin-top:10px;font-size:12px;opacity:.7}
+.gv .gv-fb-empty{display:grid;gap:6px;text-align:center;padding:36px 10px}
+@media (max-width:560px){.gv-tfields{grid-template-columns:1fr}}

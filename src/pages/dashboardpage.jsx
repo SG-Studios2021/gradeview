@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { AccountPanel, VerifyEmailModal, maskEmail } from "../components/accountsecurity";
 import { STUDENTS, average, passed, gpaOf } from "../data/students";
+import { effectiveGrades, commentsFor, useDataVersion } from "../data/teacherdata";
 
 import "../style/gradepage.css";
 import "../style/gvtheme.css";
@@ -20,9 +21,11 @@ const DashboardPage = () => {
     const [showVerify, setShowVerify] = useState(false);
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState("All");
+    useDataVersion(); // refresh when a teacher changes a grade or writes a comment
 
     const student = user ? STUDENTS[user] : null;
-    const grades = student ? student.grades : {};
+    const grades = student ? effectiveGrades(user) : {};
+    const comments = student ? commentsFor(user) : [];
     const subjects = grades[semester] || [];
     const all = Object.values(grades).flat();
 
@@ -85,6 +88,7 @@ const DashboardPage = () => {
                 <div className="gv-links">
                     <a href="#top" onClick={(e) => { e.preventDefault(); setView("grades"); }}>Grades</a>
                     <a href="#top" onClick={(e) => { e.preventDefault(); setView("overview"); }}>Overview</a>
+                    <a href="#top" onClick={(e) => { e.preventDefault(); setView("feedback"); }}>Feedback</a>
                     <a href="#top" onClick={(e) => { e.preventDefault(); setView("account"); }}>Account</a>
                     <a href="#top" onClick={(e) => { e.preventDefault(); handleLogout(); }}>Log Out</a>
                 </div>
@@ -118,7 +122,7 @@ const DashboardPage = () => {
                         </div>
 
                         <h3 className="gv-view-title">
-                            {view === "grades" ? "Academic Grades" : view === "overview" ? "Academic Overview" : "Account Settings"}
+                            {view === "grades" ? "Academic Grades" : view === "overview" ? "Academic Overview" : view === "feedback" ? "Teacher Feedback" : "Account Settings"}
                         </h3>
 
                         {/* PAGE SWITCH */}
@@ -128,6 +132,9 @@ const DashboardPage = () => {
                             </button>
                             <button className={view === "overview" ? "active" : ""} aria-pressed={view === "overview"} onClick={() => setView("overview")}>
                                 Academic Overview
+                            </button>
+                            <button className={view === "feedback" ? "active" : ""} aria-pressed={view === "feedback"} onClick={() => setView("feedback")}>
+                                Teacher Feedback{comments.length ? ` (${comments.length})` : ""}
                             </button>
                             <button className={view === "account" ? "active" : ""} aria-pressed={view === "account"} onClick={() => setView("account")}>
                                 Account
@@ -225,6 +232,29 @@ const DashboardPage = () => {
                                     <div><span>Completed Credits</span><strong>{credits}</strong></div>
                                 </div>
                             </>
+                        ) : view === "feedback" ? (
+                            <div className="gv-fb-list">
+                                {comments.length === 0 ? (
+                                    <div className="gv-empty gv-fb-empty">
+                                        <strong>No teacher comments yet</strong>
+                                        <small>When a teacher writes a comment about you, it shows up here.</small>
+                                    </div>
+                                ) : (
+                                    comments.map((c) => (
+                                        <article className="gv-fb" key={c.key}>
+                                            <Avatar name={c.teacherName} src={c.teacherPhoto} />
+                                            <div>
+                                                <header>
+                                                    <b>{c.teacherName}</b>
+                                                    <span>{c.subjectCode} {c.subjectName}</span>
+                                                </header>
+                                                <p>{c.text}</p>
+                                                <time>{new Date(c.at).toLocaleDateString("en-PH", { dateStyle: "medium" })}</time>
+                                            </div>
+                                        </article>
+                                    ))
+                                )}
+                            </div>
                         ) : view === "account" ? (
                             <AccountPanel
                                 account={account}

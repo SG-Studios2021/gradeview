@@ -9,6 +9,7 @@ import { STUDENTS, loadAccount, storeAccount } from "../data/students";
 import CursorTrail from "../components/cursortrail";
 import { ThemeToggle } from "../components/common";
 import { useAuth } from "../authcontext";
+import { teacherLogin, teacherSession } from "../data/teacherdata";
 
 /* LOG-IN PAGE (/login). After a successful log-in the student goes to /dashboard. */
 const LoginPage = () => {
@@ -21,9 +22,11 @@ const LoginPage = () => {
     const [authView, setAuthView] = useState("login"); // "login" | "forgot"
     const [pendingLogin, setPendingLogin] = useState(null); // { id, acc } while the login code is asked
     const [notice, setNotice] = useState("");
+    const [role, setRole] = useState("student"); // "student" | "teacher"
 
     /* already signed in? skip the log-in page */
     if (user) return <Navigate to="/dashboard" replace />;
+    if (teacherSession()) return <Navigate to="/teacher" replace />;
 
     const finishLogin = (id, acc) => {
         signIn(id, acc);
@@ -35,6 +38,14 @@ const LoginPage = () => {
         e.preventDefault();
         if (!studentId.trim() || !password.trim()) {
             setError("Please enter your student ID and password.");
+            return;
+        }
+        if (role === "teacher") {
+            if (!teacherLogin(studentId, password)) {
+                setError("Incorrect teacher ID or password.");
+                return;
+            }
+            navigate("/teacher");
             return;
         }
         const id = studentId.trim();
@@ -100,15 +111,20 @@ const LoginPage = () => {
                         <>
                             <form className="gv-login" onSubmit={handleLogin}>
                                 <SealLogo size="md" />
-                                <h3>Student Log-in</h3>
-                                <p>Type your student ID and password.</p>
+                                <h3>{role === "teacher" ? "Teacher Log-in" : "Student Log-in"}</h3>
+                                <p>Type your {role === "teacher" ? "teacher" : "student"} ID and password.</p>
 
-                                <label htmlFor="sid">Student ID</label>
+                                <div className="gv-tabs gv-role" role="group" aria-label="Log in as">
+                                    <button type="button" className={role === "student" ? "active" : ""} aria-pressed={role === "student"} onClick={() => { setRole("student"); setError(""); }}>Student</button>
+                                    <button type="button" className={role === "teacher" ? "active" : ""} aria-pressed={role === "teacher"} onClick={() => { setRole("teacher"); setError(""); }}>Teacher</button>
+                                </div>
+
+                                <label htmlFor="sid">{role === "teacher" ? "Teacher ID" : "Student ID"}</label>
                                 <input
                                     id="sid"
                                     type="text"
                                     autoComplete="username"
-                                    placeholder="e.g. 20241779"
+                                    placeholder={role === "teacher" ? "e.g. T0001" : "e.g. 20241779"}
                                     value={studentId}
                                     onChange={(e) => setStudentId(e.target.value)}
                                 />
@@ -123,9 +139,11 @@ const LoginPage = () => {
                                     />
                                 </div>
 
+                                {role === "student" && (
                                 <button type="button" className="gv-link gv-forgot" onClick={() => { setAuthView("forgot"); setError(""); setNotice(""); }}>
                                     Forgot password?
                                 </button>
+                                )}
 
                                 {notice && <div className="gv-notice" role="status">{notice}</div>}
                                 {error && <div className="gv-error" role="alert">{error}</div>}
