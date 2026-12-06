@@ -17,7 +17,7 @@
   background:linear-gradient(180deg,rgba(10,13,63,.55),rgba(10,13,63,.82) 60%,rgba(10,13,63,.95))}
 
 .gv{position:relative;background:transparent!important;color:#eef1ff}
-.gv>*:not(.gv-backdrop){position:relative;z-index:1}
+.gv>*:not(.gv-backdrop):not(.gv-nav){position:relative;z-index:1}
 .gv h1,.gv h2,.gv h3,.gv h4{color:#fff}
 .gv p,.gv li,.gv label,.gv td,.gv th,.gv small{color:inherit}
 
@@ -116,10 +116,6 @@
 [data-theme="light"] .gv .gv-feature>span,[data-theme="light"] .gv .gv-num{color:var(--gv-blue)}
 [data-theme="light"] .gv-brand-text small{color:var(--gv-blue)}
 
-/* ---------- cursor trail colors (read by cursortrail.jsx) ---------- */
-html[data-theme="dark"]{--accent-rgb:245,228,0}
-html[data-theme="light"]{--accent-rgb:29,31,147}
-
 /* ---------- team cards ---------- */
 .gv .gv-member{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;overflow:hidden;position:relative;
@@ -151,3 +147,34 @@ html[data-theme="light"]{--accent-rgb:29,31,147}
 [data-theme="light"] .gv .gv-secondary{color:var(--gv-blue);border-color:var(--gv-blue)}
 [data-theme="light"] .gv .gv-secondary:hover{background:rgba(29,31,147,.08)}
 [data-theme="light"] .gv .gv-member-id span{color:var(--gv-blue)}
+
+/* ---------- map the site's own color variables to the school colors ----------
+   Same specificity as gradepage.css and loaded after it, so these win.
+   Cursor trail, chips, links, bars and modals all follow automatically. */
+:root[data-theme="dark"]{
+  --bg:#080b3a; --bg-alt:#0a0d3f; --surface:#10145c; --surface-2:#0b0f4a; --surface-hover:#161b78;
+  --border:#2a2f96; --border-2:#3d43b5;
+  --accent:#f5e400; --accent-soft:#ffec5c; --accent-rgb:245,228,0;
+  --btn:#f5e400; --btn-hover:#fff25a; --glow:rgba(245,228,0,.14);
+}
+:root[data-theme="light"]{
+  --bg:#f1f6ff; --bg-alt:#e6efff; --surface:#ffffff; --surface-2:#f3f7ff;
+  --accent:#1d1f93; --accent-soft:#2b30c4; --accent-rgb:29,31,147;
+  --btn:#1d1f93; --btn-hover:#2b30c4; --glow:rgba(39,181,201,.18);
+}
+
+/* ---------- navbar stays on screen as frosted glass ---------- */
+.gv .gv-nav{position:fixed;top:0;left:0;right:0;z-index:100}
+
+/* ---------- buttons: always readable over the photo ---------- */
+.gv .gv-primary,.gv .gv-secondary{padding:14px 26px;border-radius:999px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:.4em}
+.gv .gv-secondary{background:rgba(10,13,63,.72);color:#fff;border:1.5px solid var(--gv-teal);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gv .gv-secondary:hover{background:rgba(39,181,201,.35);color:#fff;border-color:var(--gv-teal);transform:translateY(-2px)}
+[data-theme="light"] .gv .gv-secondary{background:rgba(255,255,255,.88);color:var(--gv-blue);border-color:var(--gv-blue)}
+[data-theme="light"] .gv .gv-secondary:hover{background:var(--gv-blue);color:#fff}
+.gv .gv-primary{color:var(--gv-navy);box-shadow:0 6px 18px rgba(10,13,63,.28)}
+[data-theme="light"] .gv .gv-primary{background:var(--gv-gold);color:var(--gv-navy)}
+[data-theme="light"] .gv .gv-primary:hover{background:#ffee33}
+.gv .gv-full{display:flex;width:100%}
+.gv .gv-nav-btn{padding:10px 20px;font-size:13px}
