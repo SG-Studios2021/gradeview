@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import "../style/gradepage.css";
-import CursorTrail from "../components/CursorTrail";
-import TeamSection from "../components/Teamsection";
-import { LogoFrame, ThemeToggle } from "../components/Common";
+import CursorTrail from "../components/cursorTrail";
+import TeamSection from "../components/teamsection";
+import { LogoFrame, ThemeToggle } from "../components/common";
 import { useAuth } from "./authcontext";
 
 const FEATURES = [
