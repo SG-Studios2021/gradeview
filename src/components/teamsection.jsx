@@ -11,8 +11,18 @@ const TEAM = [
 const initials = (name) =>
     name.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("");
 
-const MemberCard = ({ m, i }) => {
+const MemberCard = ({ m, i, shown }) => {
     const [broken, setBroken] = useState(false);
+    const [open, setOpen] = useState(false); // false = hidden identity, true = unlocked
+
+    /* once the section is on screen the cards unlock one by one;
+       hovering, focusing or tapping a card unlocks it early */
+    useEffect(() => {
+        if (!shown) return undefined;
+        const t = setTimeout(() => setOpen(true), 1100 + i * 750);
+        return () => clearTimeout(t);
+    }, [shown, i]);
+    const reveal = () => setOpen(true);
     const ref = useRef(null);
 
     /* spotlight follows the cursor and the card tilts slightly toward it */
@@ -36,7 +46,11 @@ const MemberCard = ({ m, i }) => {
 
     return (
         <article
-            className="gv-member"
+            className={`gv-member${open ? " open" : ""}`}
+            tabIndex={0}
+            onMouseEnter={reveal}
+            onFocus={reveal}
+            onClick={reveal}
             ref={ref}
             style={{ "--d": `${i * 110}ms` }}
             onMouseMove={onMove}
@@ -54,6 +68,13 @@ const MemberCard = ({ m, i }) => {
                     />
                 )}
                 <span className="gv-member-glow" aria-hidden="true" />
+                <div className="gv-member-veil" aria-hidden="true">
+                    <span className="gv-member-q">?</span>
+                    <i className="gv-member-scan" />
+                    <span className="gv-member-cap">Identity hidden</span>
+                </div>
+                <span className="gv-member-corners" aria-hidden="true" />
+                <span className="gv-member-flash" aria-hidden="true" />
                 <span className="gv-member-no" aria-hidden="true">0{i + 1}</span>
             </div>
             <div className="gv-member-info">
@@ -93,11 +114,11 @@ const TeamSection = () => {
                 </h2>
             </div>
             <p className="gv-team-sub">
-                Built by four students of St. John Paul II College of Davao. Move over a card to light it up.
+                Built by four students of St. John Paul II College of Davao. Each card unlocks on its own. Hover or tap one to unlock it early.
             </p>
             <div className="gv-team-grid">
                 {TEAM.map((m, i) => (
-                    <MemberCard m={m} i={i} key={m.id} />
+                    <MemberCard m={m} i={i} shown={shown} key={m.id} />
                 ))}
             </div>
         </section>
