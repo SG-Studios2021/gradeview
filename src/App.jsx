@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { AuthProvider } from "../authcontext";
+import { AuthProvider } from "./authcontext.jsx";
 import GradePage from "./pages/gradepage";
 import LoginPage from "./pages/loginpage";
 import DashboardPage from "./pages/dashboardpage";
