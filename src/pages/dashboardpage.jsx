@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import "../style/Gradepage.css";
+import "../stylegradepage.css";
 import CursorTrail from "../components/CursorTrail";
 import { AccountPanel, VerifyEmailModal, maskEmail } from "../components/accountsecurity";
 import { LogoFrame, Avatar, ThemeToggle } from "../components/Common";
-import { useAuth } from "../authcontext";
+import { useAuth } from "./authcontext";
 import { STUDENTS, average, passed, gpaOf } from "../data/students";
 
 /* DASHBOARD PAGE (/dashboard). Only reachable after logging in. */

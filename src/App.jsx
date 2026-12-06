@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { AuthProvider } from "./authcontext";
-import GradePage from "./pages/Gradepage";
-import LoginPage from "./pages/Loginpage";
-import DashboardPage from "./pages/Dashboardpage";
+import { AuthProvider } from "../authcontext";
+import GradePage from "./pages/gradepage";
+import LoginPage from "./pages/loginpage";
+import DashboardPage from "./pages/dashboardpage";
 
 /* scroll to the top whenever the page changes */
 const ScrollToTop = () => {
